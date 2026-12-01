@@ -1,0 +1,14 @@
+# Local configuration
+.env
+.env.*
+.secrets
+
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+out/
+bin/
+obj/
