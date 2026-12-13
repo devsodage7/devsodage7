@@ -61,8 +61,8 @@
       "Track screen changes, CPU, GPU and memory on Windows 11."
     ],
     [
-      "Orbitfolio",
-      "devsodage7/tree/main/orbitfolio",
+      "dev.profiles",
+      "devsodage7/tree/main/dev.profiles",
       "JavaScript",
       "Turn a profile into animated SVG cards and Markdown."
     ],
@@ -111,8 +111,8 @@
       "https://lifedrop-app.devsodage-7.workers.dev/"
     ],
     [
-      "Get Orbitfolio",
-      "https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"
+      "Get dev.profiles",
+      "https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"
     ]
   ],
   "note": "LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."

@@ -15,7 +15,7 @@
 <a href="https://github.com/devsodage7/designcalc"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-0-dark.svg"><img src="art/project-0-light.svg" width="49%" alt="DesignCalc · Web · Check bearing life, shaft stress and tolerance stack-ups."></picture></a>
 <a href="https://github.com/devsodage7/ScreenStats"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-1-dark.svg"><img src="art/project-1-light.svg" width="49%" alt="ScreenStats · C# · Track screen changes, CPU, GPU and memory on Windows 11."></picture></a>
 
-<a href="https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-2-dark.svg"><img src="art/project-2-light.svg" width="49%" alt="Orbitfolio · JavaScript · Turn a profile into animated SVG cards and Markdown."></picture></a>
+<a href="https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-2-dark.svg"><img src="art/project-2-light.svg" width="49%" alt="dev.profiles · JavaScript · Turn a profile into animated SVG cards and Markdown."></picture></a>
 <a href="https://github.com/devsodage7/designcalc-android"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-3-dark.svg"><img src="art/project-3-light.svg" width="49%" alt="DesignCalc Mobile · Kotlin · Take the machine design calculator onto Android."></picture></a>
 
 <a href="https://github.com/devsodage7/skilltrack-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-4-dark.svg"><img src="art/project-4-light.svg" width="49%" alt="SkillTrack AI · Learning · Map skills to careers and plan what to learn next."></picture></a>
@@ -36,7 +36,7 @@ LifeDrop+ is a demonstration only. Do not use it for emergencies or medical deci
 
 <a href="https://skilltrack-ai-zwsc.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end0-dark.svg"><img src="art/end0-light.svg" width="31%" alt="Try SkillTrack"></picture></a>
 <a href="https://lifedrop-app.devsodage-7.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end1-dark.svg"><img src="art/end1-light.svg" width="31%" alt="LifeDrop demo"></picture></a>
-<a href="https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end2-dark.svg"><img src="art/end2-light.svg" width="31%" alt="Get Orbitfolio"></picture></a>
+<a href="https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end2-dark.svg"><img src="art/end2-light.svg" width="31%" alt="Get dev.profiles"></picture></a>
 
 </div>
 
@@ -55,7 +55,7 @@ Now I build tools for design calculations and desktop monitoring.
 
 - [DesignCalc](https://github.com/devsodage7/designcalc) — Check bearing life, shaft stress and tolerance stack-ups.
 - [ScreenStats](https://github.com/devsodage7/ScreenStats) — Track screen changes, CPU, GPU and memory on Windows 11.
-- [Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio) — Turn a profile into animated SVG cards and Markdown.
+- [dev.profiles](https://github.com/devsodage7/devsodage7/tree/main/dev.profiles) — Turn a profile into animated SVG cards and Markdown.
 - [DesignCalc Mobile](https://github.com/devsodage7/designcalc-android) — Take the machine design calculator onto Android.
 - [SkillTrack AI](https://github.com/devsodage7/skilltrack-ai) — Map skills to careers and plan what to learn next.
 - [LifeDrop+](https://github.com/devsodage7/lifedrop) — Explore donor search and stock tracking in a demo.
@@ -67,6 +67,6 @@ Now I build tools for design calculations and desktop monitoring.
 - [Screen sampling](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
 - [Try SkillTrack](https://skilltrack-ai-zwsc.onrender.com/)
 - [LifeDrop demo](https://lifedrop-app.devsodage-7.workers.dev/)
-- [Get Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio)
+- [Get dev.profiles](https://github.com/devsodage7/devsodage7/tree/main/dev.profiles)
 
 </details>

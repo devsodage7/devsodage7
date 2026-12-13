@@ -6,7 +6,7 @@ export function build(p,stats){
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(p.handle)||p.handle.length>39)throw Error('Invalid GitHub handle')
   const repo=r=>`https://github.com/${p.handle}/${r[1]}`
   const day=i=>new Date(Date.parse(stats.date)-86400000*i).toISOString().slice(0,10)
-  const counts=Array.from({length:84},(_,i)=>stats.days[day(83-i)]||0)
+  const counts=!stats.date?[]:Array.from({length:84},(_,i)=>stats.days[day(83-i)]||0)
   let best=0,run=0
   for(const v of counts){run=v?run+1:0;best=Math.max(best,run)}
   let bg,fg,muted,a,b,panel,edge
@@ -45,9 +45,9 @@ export function build(p,stats){
   })
   lines.push('')
   nav('nav',p.links)
-  card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
+  if(p.about.length)card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
   lines.push('')
-  card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
+  if(p.skills.length)card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
   lines.push('')
   card('index','Selected projects',84,()=>title('03','Selected projects')+label(995,52,String(p.projects.length).padStart(2,'0')+'  /  SOURCE ↗',18,muted,700,245,'end'))
   lines.push('')

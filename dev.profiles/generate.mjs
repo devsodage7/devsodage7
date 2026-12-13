@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {build} from './render.mjs'
-const read=name=>JSON.parse(readFileSync('orbitfolio/'+name+'.json','utf8'))
+const read=name=>JSON.parse(readFileSync('dev.profiles/'+name+'.json','utf8'))
 const p=read('profile')
 let stats=read('activity')
 if(process.argv.includes('--refresh')){
@@ -28,4 +28,4 @@ if(process.argv.includes('--refresh')){
 const files=build(p,stats)
 mkdirSync('art',{recursive:true})
 for(const [name,body] of Object.entries(files))writeFileSync(name,body)
-writeFileSync('orbitfolio/activity.json',JSON.stringify(stats,null,2)+'\n')
+writeFileSync('dev.profiles/activity.json',JSON.stringify(stats,null,2)+'\n')

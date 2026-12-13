@@ -1,16 +1,21 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orbitfolio • Full profile studio</title>
+<title>dev.profiles • Full profile studio</title>
 <style>
 *{box-sizing:border-box}body{background:#eef2fa;color:#15233c;margin:0;font:15px/1.5 system-ui}header,main{max-width:1450px;margin:auto;padding:20px 3%}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0 auto 0 0;letter-spacing:-1px}h1:before{content:'◉ ';color:#7840dc}main{display:grid;grid-template-columns:minmax(320px,2fr) 3fr;gap:26px;padding-top:0}section,aside{min-width:0;background:white;border-radius:20px;padding:18px}aside{align-self:start;position:sticky;top:8px;max-height:95vh;overflow:auto}label{display:block;margin:10px 0;font-weight:600}input,button,select,textarea{font:inherit;color:inherit;padding:9px;border:1px solid #bdcce0;border-radius:9px;background:white}input:not([type=checkbox]),textarea{width:100%;font-weight:400}textarea{font:14px/1.5 monospace;resize:vertical}button{cursor:pointer}button:disabled{opacity:.4}#export{background:#4337be;color:white;border:none;padding:12px 18px}#cards{display:flex;flex-wrap:wrap;gap:1%;justify-content:center;margin-top:15px}img{margin-bottom:8px;height:auto;align-self:flex-start}#error{color:#ac194c;overflow-wrap:anywhere}small{color:#556984}summary{cursor:pointer;font-weight:bold}body.night section{background:#070e1c;color:white}h2{font-size:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:780px){main{display:block}aside{position:static;max-height:none;margin-bottom:15px}header{padding-block:15px}section,aside{padding:12px}}
-</style>
-<header><h1>Orbitfolio</h1><button id="reset">Restore example</button><button id="export">Download profile ZIP ↓</button></header>
-<main><aside><h2>01 / Identity</h2><div id="identity"></div>
+.guide{max-width:1360px;margin:0 auto 16px;padding:16px 22px;background:#fff;border-radius:16px}.guide p{margin:5px 0 12px}.guide input{flex:1;min-width:160px}.guide button{background:#4337be;color:white}#error{margin:auto;max-width:1360px;padding:0 18px}#error:not(:empty){padding:12px;background:#fff0f3}#quickMsg{color:#a02242}small{display:block;margin-bottom:10px}button:hover{box-shadow:0 0 0 2px #8c98fa}#cards{margin-inline:auto}header{position:relative}#import{max-width:100%}</style>
+<header><h1>dev.profiles</h1><button id="reset">Restore example</button><button id="export">Download profile ZIP ↓</button></header>
+<div class="guide"><strong>Quick start · Make your own profile</strong>
+<p>Enter your details below to replace the demo. Add skills and projects in the editor, preview both themes, then download the ZIP.</p>
+<form id="start" class="row"><input required maxlength="42" placeholder="Your name" aria-label="Your name" id="qName"><input required maxlength="39" placeholder="GitHub username" aria-label="Your GitHub username" id="qUser"><input required maxlength="58" placeholder="Headline, e.g. Android developer" aria-label="Your headline" id="qRole"><input required maxlength="100" placeholder="One repo name, e.g. my-app" aria-label="One repository name" id="qRepo"><button>Create my draft</button></form>
+<div id="quickMsg" role="alert"></div>
+<details><summary>Open a saved profile or learn how to publish</summary><label>Load profile.json from a previous export<input id="import" type="file" accept=".json"></label><p>Import restores the profile fields. Activity is separate. To publish, extract the ZIP and upload README.md and the art folder together to the root of your public GitHub repository named exactly like your username. Back up any current README first. Keep the dev.profiles folder for future edits.</p><p>Everything stays in your browser until you publish. Export before closing this tab.</p></details></div>
+<p id="error" role="alert"></p><main><aside><h2>01 / Identity</h2><div id="identity"></div>
 <div class="row"><select id="palette" aria-label="Palette"><option>Ion</option><option>Jade</option><option>Ember</option></select><label><input id="motion" type="checkbox"> Motion</label></div>
 <h2>02 / Content</h2><small>Use one entry per line. Separate fields with | and clear optional rows to hide them. Replace all sample content before sharing.</small>
 <div id="fields"></div>
 <details><summary>Activity snapshot</summary><p>Public commits by UTC date. Clear this field to hide stats. Changing the username clears the example counts.</p><textarea id="stats" rows="9" aria-label="Activity JSON"></textarea></details>
-<p id="error" role="alert"></p></aside>
+</aside>
 <section><div class="row"><strong>Preview</strong><button id="theme">Dark preview</button><button id="phone">Phone width</button></div><div id="cards"></div><p id="notice"></p><details><summary>Generated Markdown</summary><pre id="md"></pre></details></section></main>
 <script>
 function build(p,stats){
@@ -21,7 +26,7 @@ function build(p,stats){
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(p.handle)||p.handle.length>39)throw Error('Invalid GitHub handle')
   const repo=r=>`https://github.com/${p.handle}/${r[1]}`
   const day=i=>new Date(Date.parse(stats.date)-86400000*i).toISOString().slice(0,10)
-  const counts=Array.from({length:84},(_,i)=>stats.days[day(83-i)]||0)
+  const counts=!stats.date?[]:Array.from({length:84},(_,i)=>stats.days[day(83-i)]||0)
   let best=0,run=0
   for(const v of counts){run=v?run+1:0;best=Math.max(best,run)}
   let bg,fg,muted,a,b,panel,edge
@@ -60,9 +65,9 @@ function build(p,stats){
   })
   lines.push('')
   nav('nav',p.links)
-  card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
+  if(p.about.length)card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
   lines.push('')
-  card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
+  if(p.skills.length)card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
   lines.push('')
   card('index','Selected projects',84,()=>title('03','Selected projects')+label(995,52,String(p.projects.length).padStart(2,'0')+'  /  SOURCE ↗',18,muted,700,245,'end'))
   lines.push('')
@@ -124,7 +129,7 @@ function zip(files){
   const count=u16(directory.length)
   return new Blob([...parts,...directory,Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...u32(length),...u32(offset),0,0])],{type:'application/zip'})
 }
-const example={"name":"Devraj Sodage","handle":"devsodage7","role":"Mechanical engineering × AI & ML","location":"Kolhapur, India","motion":true,"palette":"Ion","about":["I studied mechanical engineering before moving into AI and ML.","At Kirloskar Oil Engines, I spent a year around diesel engine testing.","Now I build tools for design calculations and desktop monitoring."],"skills":[["Code","Python","C","JavaScript","HTML","CSS","Git"],["CAD","AutoCAD","SolidWorks","Fusion 360"],["Studying","Data structures","Databases","Machine learning"]],"links":[["Web calculator","https://devsodage7.github.io/designcalc/"],["Android build","https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"],["Repositories","https://github.com/devsodage7?tab=repositories"]],"projects":[["DesignCalc","designcalc","Web","Check bearing life, shaft stress and tolerance stack-ups."],["ScreenStats","ScreenStats","C#","Track screen changes, CPU, GPU and memory on Windows 11."],["Orbitfolio","devsodage7/tree/main/orbitfolio","JavaScript","Turn a profile into animated SVG cards and Markdown."],["DesignCalc Mobile","designcalc-android","Kotlin","Take the machine design calculator onto Android."],["SkillTrack AI","skilltrack-ai","Learning","Map skills to careers and plan what to learn next."],["LifeDrop+","lifedrop","Prototype","Explore donor search and stock tracking in a demo."]],"features":[["Bearing life","How long can a bearing run?","Compare load and speed in DesignCalc.","https://devsodage7.github.io/designcalc/","bearing"],["Screen sampling","What changed on screen?","Screen-change FPS can differ from game FPS.","https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0","signal"]],"footer":[["Try SkillTrack","https://skilltrack-ai-zwsc.onrender.com/"],["LifeDrop demo","https://lifedrop-app.devsodage-7.workers.dev/"],["Get Orbitfolio","https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"]],"note":"LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."}
+const example={"name":"Devraj Sodage","handle":"devsodage7","role":"Mechanical engineering × AI & ML","location":"Kolhapur, India","motion":true,"palette":"Ion","about":["I studied mechanical engineering before moving into AI and ML.","At Kirloskar Oil Engines, I spent a year around diesel engine testing.","Now I build tools for design calculations and desktop monitoring."],"skills":[["Code","Python","C","JavaScript","HTML","CSS","Git"],["CAD","AutoCAD","SolidWorks","Fusion 360"],["Studying","Data structures","Databases","Machine learning"]],"links":[["Web calculator","https://devsodage7.github.io/designcalc/"],["Android build","https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"],["Repositories","https://github.com/devsodage7?tab=repositories"]],"projects":[["DesignCalc","designcalc","Web","Check bearing life, shaft stress and tolerance stack-ups."],["ScreenStats","ScreenStats","C#","Track screen changes, CPU, GPU and memory on Windows 11."],["dev.profiles","devsodage7/tree/main/dev.profiles","JavaScript","Turn a profile into animated SVG cards and Markdown."],["DesignCalc Mobile","designcalc-android","Kotlin","Take the machine design calculator onto Android."],["SkillTrack AI","skilltrack-ai","Learning","Map skills to careers and plan what to learn next."],["LifeDrop+","lifedrop","Prototype","Explore donor search and stock tracking in a demo."]],"features":[["Bearing life","How long can a bearing run?","Compare load and speed in DesignCalc.","https://devsodage7.github.io/designcalc/","bearing"],["Screen sampling","What changed on screen?","Screen-change FPS can differ from game FPS.","https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0","signal"]],"footer":[["Try SkillTrack","https://skilltrack-ai-zwsc.onrender.com/"],["LifeDrop demo","https://lifedrop-app.devsodage-7.workers.dev/"],["Get dev.profiles","https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"]],"note":"LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."}
 const activity={"date":"2026-12-13","days":{"2026-11-06":13,"2026-12-01":4,"2026-12-13":4,"2026-12-03":8,"2026-11-03":1,"2026-11-04":4,"2026-11-05":2,"2026-11-22":1}}
 const $=id=>document.getElementById(id)
 const single={name:'Name',handle:'GitHub username',role:'Headline',location:'Location',note:'Footnote'}
@@ -138,13 +143,41 @@ for(const [id,label] of Object.entries({...single,...multi})){
   $(id in single?'identity':'fields').append(wrap)
 }
 let archive,dark=false,narrow=false
-function reset(){
+function fill(example,activity){
   for(const id in single)$(id).value=example[id]
   for(const id in multi)$(id).value=example[id].map(x=>Array.isArray(x)?x.join(' | '):x).join('\n')
   $('palette').value=example.palette
   $('motion').checked=example.motion
-  $('stats').value=JSON.stringify(activity,null,2)
+  $('stats').value=activity?JSON.stringify(activity,null,2):""
   draw()
+}
+const reset=()=>fill(example,activity)
+const replaceDraft=()=>!dirty||confirm('Replace your current edits? Download a ZIP first if you want to keep them.')
+let dirty=false
+$('start').onsubmit=e=>{
+  e.preventDefault()
+  const [name,handle,role,repo]=['qName','qUser','qRole','qRepo'].map(id=>$(id).value.trim())
+  if(!name||!role||!/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(handle)||!/^[\w.-]+$/.test(repo)||repo.includes('..')||repo==='.') {
+    $('quickMsg').textContent='Enter a name and headline. Use just the username and repo name, without @ or the full URL.'
+    return
+  }
+  if(!replaceDraft())return
+  const p={name,handle,role,location:'',note:'',motion:$('motion').checked,palette:$('palette').value,about:[],skills:[],links:[['Repositories','https://github.com/'+handle+'?tab=repositories']],projects:[[repo,repo,'GitHub','View my project on GitHub.']],features:[],footer:[]}
+  fill(p,null)
+  dirty=true
+  $('quickMsg').textContent=''
+  $('about').focus()
+}
+$('import').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+    const p=JSON.parse(await file.text())
+    if(!Object.keys(single).every(k=>typeof p[k]==='string')||!Object.keys(multi).every(k=>Array.isArray(p[k])&&p[k].every(r=>k==='about'?typeof r==='string':Array.isArray(r)&&r.every(v=>typeof v==='string'))))throw Error()
+    build(p,{days:{}})
+    if(replaceDraft()){fill(p,null);dirty=true;$('quickMsg').textContent=''}
+  }catch{$('quickMsg').textContent='Choose the profile.json inside the dev.profiles folder of an exported ZIP.'}
+  e.target.value=''
 }
 function draw(){
   $('export').disabled=true
@@ -160,7 +193,7 @@ function draw(){
     if(!p.projects.length)throw Error('Add at least one project.')
     const stats=JSON.parse($('stats').value.trim()||'{"days":{}}')
     const files=build(p,stats)
-    archive={...files,'orbitfolio/profile.json':JSON.stringify(p,null,2),'orbitfolio/activity.json':JSON.stringify(stats,null,2)}
+    archive={...files,'dev.profiles/profile.json':JSON.stringify(p,null,2),'dev.profiles/activity.json':JSON.stringify(stats,null,2)}
     $('cards').replaceChildren()
     for(const [path,svg] of Object.entries(files)){
       if(!path.endsWith(dark?'-dark.svg':'-light.svg'))continue
@@ -177,18 +210,24 @@ function draw(){
   }catch(e){$('error').textContent=e.message}
 }
 $('handle').oninput=()=>{$('stats').value=''}
-document.querySelector('aside').oninput=draw
-$('reset').onclick=reset
+document.querySelector('aside').oninput=()=>{dirty=true;draw()}
+$('reset').onclick=()=>{if(replaceDraft()){reset();dirty=false}}
 $('theme').onclick=()=>{dark=!dark;document.body.classList.toggle('night',dark);$('theme').textContent=dark?'Light preview':'Dark preview';draw()}
 $('phone').onclick=()=>{narrow=!narrow;$('cards').style.maxWidth=narrow?'375px':'';$('phone').textContent=narrow?'Full width':'Phone width'}
 $('export').onclick=()=>{
   const link=document.createElement('a')
   link.href=URL.createObjectURL(zip(archive))
-  link.download='orbitfolio-profile.zip'
+  link.download='dev.profiles-profile.zip'
   document.body.append(link)
   link.click()
+  dirty=false
   link.remove()
   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
+$('skills').placeholder='Code | Python | JavaScript'
+$('about').placeholder='I build tools for students.'
+$('projects').placeholder='My App | my-app | Python | Organise notes.'
+$('features').placeholder='Demo | My project | See it in action | https://example.com | signal'
+$('footer').placeholder=$('links').placeholder='Website | https://example.com'
 reset()
 </script></html>
