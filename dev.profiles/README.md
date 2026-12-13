@@ -1,8 +1,10 @@
 # dev.profiles
 
+[Open the standalone project](https://github.com/devsodage7/dev.profiles)
+
 Build a GitHub profile with animated cards, project links and light and dark themes. The editor works offline in a browser. You do not need Node, a GitHub token or a paid account to design and export a profile.
 
-**[Download the project ZIP](https://github.com/devsodage7/devsodage7/archive/refs/heads/main.zip)** · [View the example](https://github.com/devsodage7) · [Full editor file](./studio.html) · [Banner only](./index.html)
+**[Download the project ZIP](https://github.com/devsodage7/dev.profiles/archive/refs/heads/main.zip)** · [View the example](https://github.com/devsodage7) · [Full editor file](./studio.html) · [Banner only](./index.html)
 
 ![Profile preview for Devraj Sodage](../art/prism-intro-dark.svg)
 

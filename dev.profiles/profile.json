@@ -62,7 +62,7 @@
     ],
     [
       "dev.profiles",
-      "devsodage7/tree/main/dev.profiles",
+      "dev.profiles",
       "JavaScript",
       "Build a GitHub profile offline and export the artwork."
     ],
@@ -112,7 +112,7 @@
     ],
     [
       "Get dev.profiles",
-      "https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"
+      "https://github.com/devsodage7/dev.profiles"
     ]
   ],
   "note": "LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."

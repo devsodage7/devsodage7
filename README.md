@@ -22,7 +22,7 @@ After a diploma in mechanical engineering, I’m pursuing a B.Tech in AI and mac
 
 <a href="https://github.com/devsodage7/ScreenStats"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="art/prism-project-1-phone-dark.svg"><source media="(max-width: 767px)" srcset="art/prism-project-1-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="art/prism-project-1-dark.svg"><img src="art/prism-project-1-light.svg" width="100%" alt="ScreenStats · Windows · C# · Monitor screen changes, CPU, GPU and memory usage."></picture></a>
 
-<a href="https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="art/prism-project-2-phone-dark.svg"><source media="(max-width: 767px)" srcset="art/prism-project-2-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="art/prism-project-2-dark.svg"><img src="art/prism-project-2-light.svg" width="100%" alt="dev.profiles · JavaScript · Build a GitHub profile offline and export the artwork."></picture></a>
+<a href="https://github.com/devsodage7/dev.profiles"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="art/prism-project-2-phone-dark.svg"><source media="(max-width: 767px)" srcset="art/prism-project-2-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="art/prism-project-2-dark.svg"><img src="art/prism-project-2-light.svg" width="100%" alt="dev.profiles · JavaScript · Build a GitHub profile offline and export the artwork."></picture></a>
 
 <a href="https://github.com/devsodage7/designcalc/tree/main/android"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="art/prism-project-3-phone-dark.svg"><source media="(max-width: 767px)" srcset="art/prism-project-3-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="art/prism-project-3-dark.svg"><img src="art/prism-project-3-light.svg" width="100%" alt="DesignCalc Mobile · Android · Kotlin · Run machine design calculations on an Android phone."></picture></a>
 
@@ -60,7 +60,7 @@ LifeDrop+ is a demonstration only. Do not use it for emergencies or medical deci
 
 <a href="https://skilltrack-ai-zwsc.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-end0-dark.svg"><img src="art/prism-end0-light.svg" width="31%" alt="Try SkillTrack"></picture></a>
 <a href="https://lifedrop-app.devsodage-7.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-end1-dark.svg"><img src="art/prism-end1-light.svg" width="31%" alt="LifeDrop demo"></picture></a>
-<a href="https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"><picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-end2-dark.svg"><img src="art/prism-end2-light.svg" width="31%" alt="Get dev.profiles"></picture></a>
+<a href="https://github.com/devsodage7/dev.profiles"><picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-end2-dark.svg"><img src="art/prism-end2-light.svg" width="31%" alt="Get dev.profiles"></picture></a>
 
 </div>
 
@@ -79,7 +79,7 @@ After a diploma in mechanical engineering, I’m pursuing a B.Tech in AI and mac
 
 - [DesignCalc](https://github.com/devsodage7/designcalc) — Calculate bearing life, shaft stress and machining time.
 - [ScreenStats](https://github.com/devsodage7/ScreenStats) — Monitor screen changes, CPU, GPU and memory usage.
-- [dev.profiles](https://github.com/devsodage7/devsodage7/tree/main/dev.profiles) — Build a GitHub profile offline and export the artwork.
+- [dev.profiles](https://github.com/devsodage7/dev.profiles) — Build a GitHub profile offline and export the artwork.
 - [DesignCalc Mobile](https://github.com/devsodage7/designcalc/tree/main/android) — Run machine design calculations on an Android phone.
 - [SkillTrack AI](https://github.com/devsodage7/skilltrack-ai) — Turn résumé feedback and quizzes into weekly goals.
 - [LifeDrop+](https://github.com/devsodage7/lifedrop) — Explore donor search and blood bank stock in a demo.
@@ -91,6 +91,6 @@ After a diploma in mechanical engineering, I’m pursuing a B.Tech in AI and mac
 - [ScreenStats preview](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
 - [Try SkillTrack](https://skilltrack-ai-zwsc.onrender.com/)
 - [LifeDrop demo](https://lifedrop-app.devsodage-7.workers.dev/)
-- [Get dev.profiles](https://github.com/devsodage7/devsodage7/tree/main/dev.profiles)
+- [Get dev.profiles](https://github.com/devsodage7/dev.profiles)
 
 </details>
