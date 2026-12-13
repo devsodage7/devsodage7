@@ -28,7 +28,7 @@
 
 LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/activity-dark.svg"><img src="art/activity-light.svg" width="100%" alt="37 public commits on 8 days in 84 days ending 2026-12-13"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/activity-dark.svg"><img src="art/activity-light.svg" width="100%" alt="38 public commits on 8 days in 84 days ending 2026-12-13"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="art/streak-dark.svg"><img src="art/streak-light.svg" width="100%" alt="Commit streak through 2026-12-13: 1 days. Best over 84 days: 4."></picture>
 
