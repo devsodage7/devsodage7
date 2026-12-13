@@ -1,14 +1,14 @@
 {
   "name": "Devraj Sodage",
   "handle": "devsodage7",
-  "role": "Mechanical Engineering  /  AI & ML",
-  "location": "Kolhapur, India",
+  "role": "AI & ML student  ·  Mechanical engineering",
+  "location": "Maharashtra, India",
   "motion": true,
-  "palette": "Harbor",
+  "palette": "Prism",
   "about": [
-    "I’m studying AI & ML after earning a diploma in mechanical engineering.",
-    "I spent a year learning about diesel engine testing at Kirloskar Oil Engines.",
-    "I build software for machine design and desktop performance monitoring."
+    "I build tools for machine design and Windows performance monitoring.",
+    "I learned about diesel engine testing during a one-year apprenticeship at Kirloskar Oil Engines.",
+    "After a diploma in mechanical engineering, I’m pursuing a B.Tech in AI and machine learning."
   ],
   "skills": [
     [
@@ -35,11 +35,11 @@
   ],
   "links": [
     [
-      "Web calculator",
+      "DesignCalc",
       "https://devsodage7.github.io/designcalc/"
     ],
     [
-      "Android build",
+      "Android app",
       "https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"
     ],
     [
@@ -51,52 +51,52 @@
     [
       "DesignCalc",
       "designcalc",
-      "Web app",
-      "Check bearing life, shaft stress and tolerance stack-ups."
+      "Web",
+      "Calculate bearing life, shaft stress and machining time."
     ],
     [
       "ScreenStats",
       "ScreenStats",
-      "C#",
-      "Track screen changes, CPU, GPU and memory on Windows 11."
+      "Windows · C#",
+      "Monitor screen changes, CPU, GPU and memory usage."
     ],
     [
       "dev.profiles",
       "devsodage7/tree/main/dev.profiles",
       "JavaScript",
-      "Turn a profile into animated SVG cards and Markdown."
+      "Build a GitHub profile offline and export the artwork."
     ],
     [
       "DesignCalc Mobile",
       "designcalc-android",
-      "Kotlin",
-      "Use DesignCalc on Android."
+      "Android · Kotlin",
+      "Run machine design calculations on an Android phone."
     ],
     [
       "SkillTrack AI",
       "skilltrack-ai",
-      "Education",
-      "Map skills to careers and plan what to learn next."
+      "Python · Flask",
+      "Turn résumé feedback and quizzes into weekly goals."
     ],
     [
       "LifeDrop+",
       "lifedrop",
       "Prototype",
-      "Explore a demo of donor search and blood stock tracking."
+      "Explore donor search and blood bank stock in a demo."
     ]
   ],
   "features": [
     [
+      "Open DesignCalc",
       "Bearing life",
-      "How long can a bearing run?",
-      "Compare load and speed in DesignCalc.",
+      "Compare the effects of load and speed.",
       "https://devsodage7.github.io/designcalc/",
       "bearing"
     ],
     [
-      "Screen sampling",
-      "What changed on screen?",
-      "Screen-change FPS can differ from game FPS.",
+      "ScreenStats preview",
+      "Screen activity",
+      "Screen changes can differ from game FPS.",
       "https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0",
       "signal"
     ]
