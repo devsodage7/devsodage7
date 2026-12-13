@@ -35,8 +35,11 @@ export function build(p,stats){
         ;[bg,fg,muted,panel,edge,a,b]=dark?['#101f2e','#f3f8fc','#c2d3df','#193749','#294256','#69dfcc','#91bded']:['#f2f6f9','#102942','#405871','#deeeef','#cddde6','#006c66','#285d8a']
       }else [a,b]=({Ion:dark?['#68e3ff','#ff91c3']:['#005eba','#b0206a'],Ember:dark?['#ffc475','#ff9989']:['#9c4c00','#ad2545'],Jade:dark?['#70edd1','#c7adff']:['#006956','#613daf']})[p.palette]
       files[`art/${id}-${dark?'dark':'light'}.svg`]=frame(w,h,draw())
+      if(prism&&id.startsWith('prism-project-'))files[`art/${id}-phone-${dark?'dark':'light'}.svg`]=frame(624,236,draw(true))
     }
-    const pic=`<picture><source media="(prefers-color-scheme: dark)" srcset="art/${id}-dark.svg"><img src="art/${id}-light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
+    const responsive=prism&&id.startsWith('prism-project-')?
+      `<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="art/${id}-phone-dark.svg"><source media="(max-width: 767px)" srcset="art/${id}-phone-light.svg">`:''
+    const pic=`<picture>${responsive}<source media="(prefers-color-scheme: dark)" srcset="art/${id}-dark.svg"><img src="art/${id}-light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
     lines.push(link?`<a href="${url(link)}">${pic}</a>`:pic)
   }
   const title=(n,s)=>prism?label(36,56,s,36,fg,700,620):label(38,53,n,22,a,700)+label(101,55,s,34,fg,700,880)
@@ -119,7 +122,7 @@ export function build(p,stats){
   p.projects.forEach(([name,path,tool,desc],i)=>{
     if(!/^[\w./-]+$/.test(path)||path.includes('..'))throw Error('Invalid project path')
     if(prism){
-      card('project-'+i,[name,tool,desc].join(' · '),146,function prismProject(){
+      card('project-'+i,[name,tool,desc].join(' · '),146,function prismProject(small=false){
   const colors=[['#ffbf59','#f26117'],['#3fc8ff','#1250de'],['#bc8bff','#6037ce'],['#4adeac','#00876b'],['#799dff','#414add'],['#ff7898','#d9154b']][i%6]
   const glyphs=[
     'M14 11H50V53H14Z M21 20H43M23 32H25M38 32H40M23 43H25M38 43H40',
@@ -131,8 +134,8 @@ export function build(p,stats){
   ]
   return `<defs><linearGradient id="tile" x2=".35" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>`+
     rect(28,27,92,92,24,'url(#tile)')+`<path transform="translate(42 41)" d="${glyphs[i%6]}" fill="none" stroke="white" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`+
-    label(149,61,name,37,fg,700,495)+label(914,59,tool,25,muted,500,233,'end')+
-    label(149,105,desc,28,muted,500,803)+dot(976,73,29,panel)+`<path d="M967 82l18-18m-17 0h17v17" stroke="${a}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+    (small?label(144,63,name,40,fg,700,405)+label(145,108,tool,30,a,600,390)+split(desc,35).map((line,j)=>label(30,167+39*j,line,32,muted,500,565)).join('')+label(567,73,'↗',34,a,600):label(149,61,name,37,fg,700,495)+label(914,59,tool,25,muted,500,233,'end')+
+    label(149,105,desc,28,muted,500,803)+dot(976,73,29,panel)+`<path d="M967 82l18-18m-17 0h17v17" stroke="${a}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)
 },repo(p.projects[i]))
       lines.push('')
       return
