@@ -22,7 +22,7 @@ Build a GitHub profile with animated cards, project links and light and dark the
 4. Click **Create my draft**. This replaces the example with your details. Edit the project description, add your skills and choose Ion, Jade or Ember. Try **Dark preview** and **Phone width**. Turn off **Motion** for static artwork.
 5. Click **Download profile ZIP**. Extract this second ZIP. It contains your own README, artwork and settings. Keep the settings for later.
 
-**Hindi quick guide** — Pehli ZIP extract karke `dev.profiles/studio.html` kholo. Apna naam, GitHub username, headline aur ek repo ka naam likho. **Create my draft** dabao. Preview check karke **Download profile ZIP** karo. Dusri ZIP extract karo aur uska `README.md` aur `art` folder profile repo mein saath upload karo.
+**Which ZIP should I upload?** Extract the second ZIP, the one you downloaded from the editor. Upload `README.md` and the `art/` folder together. Keep the first ZIP as your copy of the editor.
 
 ## Publish on GitHub
 
