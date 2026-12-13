@@ -1,23 +1,32 @@
 # Orbitfolio
 
-Make a GitHub profile banner and a matching Markdown introduction in one browser tab.
+An offline GitHub profile editor with a matching Node generator. [See the example profile](https://github.com/devsodage7).
 
-[Download the editor](https://raw.githubusercontent.com/devsodage7/devsodage7/main/orbitfolio/index.html) with **Save link as** and open `index.html` in your browser. You can also download the repository ZIP and open the file locally.
+![Orbitfolio example](../art/intro-dark.svg)
 
-1. Replace the sample name, GitHub username, headline and bio.
-2. Choose Ion, Paper or Ember, then switch between Orbit and Spiral.
-3. Enter one project per line, for example `designcalc | Machine design toolkit`. Use repositories owned by the username you entered.
-4. Save both files. Check the Markdown and merge any existing profile text you want to keep.
-5. Commit `banner.svg` and `README.md` together at the root of your public GitHub repository named after your username.
+## Make a profile
 
-The editor runs locally. It has no dependencies, account connection, analytics or background jobs. It checks the format of repository names. Check that the links exist before publishing. Changes disappear when you close the tab.
+1. [Save the full editor](https://raw.githubusercontent.com/devsodage7/devsodage7/main/orbitfolio/studio.html) using **Save link as**. Open the HTML file locally in a modern browser. No install, analytics, login or API key.
+2. Replace every example field, including the links, project paths, location and footnote. Separate columns with a vertical bar. Project paths are relative to your GitHub account. Buttons use HTTPS. Enter up to three per row.
+3. Preview Ion, Jade and Ember in both themes and at phone width. Switch motion off for static cards. Motion also respects reduced-motion preferences in supported viewers.
+4. Download the ZIP and extract it. Review all public text and URLs before committing. Keep a backup of any existing README. Place README.md and art/ at the root of a public repository matching your username.
+5. Save the two JSON files for future edits. The ZIP contains a static snapshot. The editor clears sample activity when the username changes. No edits are stored after the tab closes.
 
-## How it works
+For a single standalone banner, [save the compact editor](https://raw.githubusercontent.com/devsodage7/devsodage7/main/orbitfolio/index.html).
 
-The Orbit pattern rotates 42 offset ellipses. Spiral turns and shrinks rounded squares. The SVG uses native text and a two-color gradient. Edit the palette map in `banner()` to add colors, then add a matching option to the palette selector. The `generate()` function creates project links and Markdown separately from the illustration.
+## Refresh from source
 
-## Quick checks
+Copy render.mjs and generate.mjs into orbitfolio/ beside your exported JSON. From the repository root with Node 22 or newer:
 
-Try both shapes with all three palettes. Enter a name containing an ampersand and check the exported image. A project named `../demo` should disable both downloads. Clear the projects field and the Projects heading should disappear.
+```sh
+node orbitfolio/generate.mjs
+node orbitfolio/generate.mjs --refresh
+```
 
-[Example profile](https://github.com/devsodage7)
+Both commands regenerate README.md and art/. The second searches GitHub for authored commits in public repositories owned by your username. It uses UTC author dates over 84 days and counts consecutive active days through the snapshot date. This differs from GitHub's contribution calendar. Search indexing can lag. Incomplete searches and results over 1,000 stop the refresh. Without a token the public API has a lower rate limit.
+
+The example workflow in .github/workflows/orbitfolio.yml uses the built-in GitHub token and runs daily at 01:43 UTC or on manual dispatch. It commits generated changes, so review it before enabling. Edit profile.json for ongoing changes. Manual README edits are overwritten on regeneration.
+
+## Design
+
+The monogram sits inside 42 rotating ellipses. Bearing and signal illustrations are decorative, with no simulated benchmark numbers. Each card has a plain-text alternative. The text view below the graphics keeps project links available in readers that hide SVGs.

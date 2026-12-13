@@ -1,0 +1,119 @@
+{
+  "name": "Devraj Sodage",
+  "handle": "devsodage7",
+  "role": "Mechanical engineering × AI & ML",
+  "location": "Kolhapur, India",
+  "motion": true,
+  "palette": "Ion",
+  "about": [
+    "I studied mechanical engineering before moving into AI and ML.",
+    "At Kirloskar Oil Engines, I spent a year around diesel engine testing.",
+    "Now I build tools for design calculations and desktop monitoring."
+  ],
+  "skills": [
+    [
+      "Code",
+      "Python",
+      "C",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    [
+      "CAD",
+      "AutoCAD",
+      "SolidWorks",
+      "Fusion 360"
+    ],
+    [
+      "Studying",
+      "Data structures",
+      "Databases",
+      "Machine learning"
+    ]
+  ],
+  "links": [
+    [
+      "Web calculator",
+      "https://devsodage7.github.io/designcalc/"
+    ],
+    [
+      "Android build",
+      "https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"
+    ],
+    [
+      "Repositories",
+      "https://github.com/devsodage7?tab=repositories"
+    ]
+  ],
+  "projects": [
+    [
+      "DesignCalc",
+      "designcalc",
+      "Web",
+      "Check bearing life, shaft stress and tolerance stack-ups."
+    ],
+    [
+      "ScreenStats",
+      "ScreenStats",
+      "C#",
+      "Track screen changes, CPU, GPU and memory on Windows 11."
+    ],
+    [
+      "Orbitfolio",
+      "devsodage7/tree/main/orbitfolio",
+      "JavaScript",
+      "Turn a profile into animated SVG cards and Markdown."
+    ],
+    [
+      "DesignCalc Mobile",
+      "designcalc-android",
+      "Kotlin",
+      "Take the machine design calculator onto Android."
+    ],
+    [
+      "SkillTrack AI",
+      "skilltrack-ai",
+      "Learning",
+      "Map skills to careers and plan what to learn next."
+    ],
+    [
+      "LifeDrop+",
+      "lifedrop",
+      "Prototype",
+      "Explore donor search and stock tracking in a demo."
+    ]
+  ],
+  "features": [
+    [
+      "Bearing life",
+      "How long can a bearing run?",
+      "Compare load and speed in DesignCalc.",
+      "https://devsodage7.github.io/designcalc/",
+      "bearing"
+    ],
+    [
+      "Screen sampling",
+      "What changed on screen?",
+      "Screen-change FPS can differ from game FPS.",
+      "https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0",
+      "signal"
+    ]
+  ],
+  "footer": [
+    [
+      "Try SkillTrack",
+      "https://skilltrack-ai-zwsc.onrender.com/"
+    ],
+    [
+      "LifeDrop demo",
+      "https://lifedrop-app.devsodage-7.workers.dev/"
+    ],
+    [
+      "Get Orbitfolio",
+      "https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"
+    ]
+  ],
+  "note": "LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."
+}

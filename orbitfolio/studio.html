@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitfolio • Full profile studio</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2fa;color:#15233c;margin:0;font:15px/1.5 system-ui}header,main{max-width:1450px;margin:auto;padding:20px 3%}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0 auto 0 0;letter-spacing:-1px}h1:before{content:'◉ ';color:#7840dc}main{display:grid;grid-template-columns:minmax(320px,2fr) 3fr;gap:26px;padding-top:0}section,aside{min-width:0;background:white;border-radius:20px;padding:18px}aside{align-self:start;position:sticky;top:8px;max-height:95vh;overflow:auto}label{display:block;margin:10px 0;font-weight:600}input,button,select,textarea{font:inherit;color:inherit;padding:9px;border:1px solid #bdcce0;border-radius:9px;background:white}input:not([type=checkbox]),textarea{width:100%;font-weight:400}textarea{font:14px/1.5 monospace;resize:vertical}button{cursor:pointer}button:disabled{opacity:.4}#export{background:#4337be;color:white;border:none;padding:12px 18px}#cards{display:flex;flex-wrap:wrap;gap:1%;justify-content:center;margin-top:15px}img{margin-bottom:8px;height:auto;align-self:flex-start}#error{color:#ac194c;overflow-wrap:anywhere}small{color:#556984}summary{cursor:pointer;font-weight:bold}body.night section{background:#070e1c;color:white}h2{font-size:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:780px){main{display:block}aside{position:static;max-height:none;margin-bottom:15px}header{padding-block:15px}section,aside{padding:12px}}
+</style>
+<header><h1>Orbitfolio</h1><button id="reset">Restore example</button><button id="export">Download profile ZIP ↓</button></header>
+<main><aside><h2>01 / Identity</h2><div id="identity"></div>
+<div class="row"><select id="palette" aria-label="Palette"><option>Ion</option><option>Jade</option><option>Ember</option></select><label><input id="motion" type="checkbox"> Motion</label></div>
+<h2>02 / Content</h2><small>Use one entry per line. Separate fields with | and clear optional rows to hide them. Replace all sample content before sharing.</small>
+<div id="fields"></div>
+<details><summary>Activity snapshot</summary><p>Public commits by UTC date. Clear this field to hide stats. Changing the username clears the example counts.</p><textarea id="stats" rows="9" aria-label="Activity JSON"></textarea></details>
+<p id="error" role="alert"></p></aside>
+<section><div class="row"><strong>Preview</strong><button id="theme">Dark preview</button><button id="phone">Phone width</button></div><div id="cards"></div><p id="notice"></p><details><summary>Generated Markdown</summary><pre id="md"></pre></details></section></main>
+<script>
+function build(p,stats){
+  const files={}, lines=['<div align="center">','']
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+  const url=s=>{if(!/^https:\/\/[^\s<>"()]+$/.test(s))throw Error('Use an HTTPS link without spaces or parentheses');return esc(s)}
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(p.handle)||p.handle.length>39)throw Error('Invalid GitHub handle')
+  const repo=r=>`https://github.com/${p.handle}/${r[1]}`
+  const day=i=>new Date(Date.parse(stats.date)-86400000*i).toISOString().slice(0,10)
+  const counts=Array.from({length:84},(_,i)=>stats.days[day(83-i)]||0)
+  let best=0,run=0
+  for(const v of counts){run=v?run+1:0;best=Math.max(best,run)}
+  let bg,fg,muted,a,b,panel,edge
+  const rect=(x,y,w,h,r=12,c=panel,attr='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${attr}/>`
+  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+  function label(x,y,value,size=24,color=fg,weight=500,width=950,anchor='start'){
+    const units=[...value].reduce((v,c)=>v+(/[WM@]|[^\x00-\x7f]/.test(c)?1.05:/[il .]/.test(c)?.31:/[A-Z]/.test(c)?.74:.56),0)
+    const font=Math.min(size,Math.floor(width/units))
+    if(font<13)throw Error('Shorten this field: '+value)
+    return `<text x="${x}" y="${y}" font-size="${font}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${esc(value)}</text>`
+  }
+  function frame(w,h,body){
+    const style=p.motion?'@media (prefers-reduced-motion:no-preference){.turn{animation:spin 36s linear infinite}.pulse{animation:breathe 3s ease-in-out infinite alternate}.flow{animation:slide 9s linear infinite}.type{animation:reveal 7s steps(32,end) infinite}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{to{opacity:.42}}@keyframes slide{to{stroke-dashoffset:-240}}@keyframes reveal{0%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 0 0 0)}}':''
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>text{font-family:Arial,Helvetica,sans-serif}${style}</style><defs><linearGradient id="g" x2="1" y2=".5"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">${dot(3,3,1.2,edge)}</pattern></defs>${rect(0,0,w,h,26,bg)}${body}</svg>`
+  }
+  function card(id,alt,h,draw,link='',w=1040,percent=100){
+    for(const dark of [false,true]){
+      ;[bg,fg,muted,panel,edge]=dark?['#0d182b','#f6f8ff','#bacbe4','#182941','#334864']:['#f1f5ff','#122040','#435978','#ffffff','#c9d8ed']
+      ;[a,b]=({Ion:dark?['#68e3ff','#ff91c3']:['#005eba','#b0206a'],Ember:dark?['#ffc475','#ff9989']:['#9c4c00','#ad2545'],Jade:dark?['#70edd1','#c7adff']:['#006956','#613daf']})[p.palette]
+      files[`art/${id}-${dark?'dark':'light'}.svg`]=frame(w,h,draw())
+    }
+    const pic=`<picture><source media="(prefers-color-scheme: dark)" srcset="art/${id}-dark.svg"><img src="art/${id}-light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
+    lines.push(link?`<a href="${url(link)}">${pic}</a>`:pic)
+  }
+  const title=(n,s)=>label(38,53,n,20,a,700)+label(101,55,s,32,fg,700,880)
+  const nav=(id,items)=>{
+    if(!items.length)return
+    if(items.length>3)throw Error('Use up to three buttons per row')
+    items.forEach(([s,l],i)=>card(id+i,s,74,()=>label(146,46,s,25,fg,700,243,'middle')+label(298,47,'↗',27,a,700),l,340,31))
+    lines.push('')
+  }
+  card('intro',`${p.name} · ${p.role} · ${p.location}`,350,()=>{
+    const rings=repeat(42,i=>`<ellipse rx="158" ry="68" transform="rotate(${(i*360/42).toFixed(2)}) translate(25 0)"/>`)
+    return rect(0,0,1040,350,26,'url(#grid)')+`<g transform="translate(831 175)"><g class="turn" stroke="url(#g)" stroke-width="1.65" fill="none">${rings}</g><circle r="47" fill="${panel}" stroke="${a}"/>${label(0,11,p.name.split(/\s+/).map(v=>v[0]).slice(0,2).join('').toUpperCase(),33,fg,700,74,'middle')}</g>`+
+      dot(51,60,7,b)+label(71,68,'@'+p.handle,23,a,700,534)+label(40,163,p.name,78,fg,700,580)+`<g class="type">${label(44,217,p.role,32,fg,500,571)}</g>`+rect(45,267,5,27,2,b)+label(65,289,p.location,24,muted,600,550)
+  })
+  lines.push('')
+  nav('nav',p.links)
+  card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
+  lines.push('')
+  card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
+  lines.push('')
+  card('index','Selected projects',84,()=>title('03','Selected projects')+label(995,52,String(p.projects.length).padStart(2,'0')+'  /  SOURCE ↗',18,muted,700,245,'end'))
+  lines.push('')
+  p.projects.forEach(([name,path,tool,desc],i)=>{
+    if(!/^[\w./-]+$/.test(path)||path.includes('..'))throw Error('Invalid project path')
+    card('project-'+i,`${name} · ${tool} · ${desc}`,182,()=>{
+      const c=i%2?b:a
+      return rect(0,30,6,48,3,c)+label(28,47,name,32,fg,700,412)+label(465,46,'↗',26,c,700)+label(29,85,tool,19,c,700,430)+split(desc,36).map((s,j)=>label(29,122+29*j,s,22,muted,500,450)).join('')
+    },repo(p.projects[i]),510,49)
+    if(i%2)lines.push('')
+  })
+  function split(s,n){
+    let at=s.lastIndexOf(' ',n)
+    return s.length>n&&at>0?[s.slice(0,at),s.slice(at+1)]:[s]
+  }
+  lines.push('')
+  p.features.forEach(([tag,heading,subtitle,link,kind],i)=>{
+    card('detail-'+i,`${heading} ${subtitle}`,227,()=>{
+      const art=kind==='bearing'?`<g transform="translate(844 113)"><g class="turn">${[92,80,48,35].map(r=>`<circle r="${r}" fill="none" stroke="${a}" stroke-width="3"/>`).join('')}${repeat(12,j=>`<g transform="rotate(${j*30})">${dot(0,-64,13,'url(#g)')}${dot(-3,-68,3,bg)}</g>`)}</g><path d="M-110 0H110M0-110V110" stroke="${muted}" stroke-dasharray="4 7"/></g>`:
+        rect(690,28,310,171,15,panel)+rect(690,28,310,171,15,'url(#grid)')+`<path d="M702 122L732 122L752 84L771 164L796 51L820 130L844 88L874 142L904 97L941 123L986 123" stroke="url(#g)" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="212 28" class="flow"/>`
+      return art+label(41,55,tag.toUpperCase()+'   /   ↗',20,a,700,610)+label(39,120,heading,40,fg,700,615)+label(40,173,subtitle,25,muted,500,625)
+    },link)
+    lines.push('')
+  })
+  if(p.note)lines.push(esc(p.note),'')
+  if(stats.date&&Object.keys(stats.days).length){
+    const total=counts.reduce((x,y)=>x+y,0),active=counts.filter(Boolean).length
+    card('activity',`${total} public commits on ${active} days in 84 days ending ${stats.date}`,247,()=>title('04','Public commits')+label(999,53,'84 DAYS  /  '+stats.date,20,muted,600,370,'end')+label(38,158,String(total),72,fg,700,150)+label(40,203,'commits',23,muted)+label(239,158,String(active),72,fg,700)+label(241,203,'active days',23,muted)+counts.map((v,i)=>rect(468+44*Math.floor(i/7),81+21*(i%7),37,16,5,v>5?b:v?a:edge,`opacity="${v?Math.min(1,.55+v*.12):.54}"`)).join(''))
+    lines.push('')
+    card('streak',`Commit streak through ${stats.date}: ${run} days. Best over 84 days: ${best}.`,119,()=>label(38,50,'Commit streak',29,fg,700)+label(39,87,'UTC  /  84-day window',20,muted)+label(535,75,String(run),47,a,700,80,'end')+label(557,72,'current',24,fg,600)+label(806,75,String(best),47,b,700,80,'end')+label(830,72,'best',24,fg,600))
+    lines.push('')
+  }
+  card('wave','',80,()=>repeat(7,i=>`<path d="M0 ${18+i*7} Q130 ${83-i*7} 260 40 T520 40T780 40T1040 40" stroke="url(#g)" fill="none" stroke-width="2" opacity=".8" class="pulse"/>`))
+  lines.push('')
+  nav('end',p.footer)
+  lines.push('</div>','','<details>','<summary>Text version and project links</summary>','',`## ${esc(p.name)} · ${esc(p.role)}`,'',...p.about.map(esc),'',...p.skills.map(r=>'- '+esc(r.join(' · '))),'',...p.projects.map(r=>`- [${esc(r[0])}](${repo(r)}) — ${esc(r[3])}`),'',...[...p.links,...p.features.map(r=>[r[0],r[3]]),...p.footer].map(r=>`- [${esc(r[0])}](${r[1]})`),'','</details>','')
+  files['README.md']=lines.join('\n')
+  return files
+}
+function zip(files){
+  const enc=new TextEncoder(),parts=[],directory=[]
+  const u16=v=>[v&255,v>>8&255],u32=v=>[...u16(v),...u16(v>>>16)]
+  let offset=0,length=0
+  for(const [path,source] of Object.entries(files)){
+    const name=enc.encode(path),data=enc.encode(source)
+    let crc=-1
+    for(const byte of data){
+      crc^=byte
+      for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+    }
+    const common=[20,0,0,8,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(name.length),0,0]
+    const local=Uint8Array.from([80,75,3,4,...common,...name])
+    const record=Uint8Array.from([80,75,1,2,20,0,...common,...Array(10).fill(0),...u32(offset),...name])
+    directory.push(record)
+    parts.push(local,data)
+    offset+=local.length+data.length
+    length+=record.length
+  }
+  const count=u16(directory.length)
+  return new Blob([...parts,...directory,Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...u32(length),...u32(offset),0,0])],{type:'application/zip'})
+}
+const example={"name":"Devraj Sodage","handle":"devsodage7","role":"Mechanical engineering × AI & ML","location":"Kolhapur, India","motion":true,"palette":"Ion","about":["I studied mechanical engineering before moving into AI and ML.","At Kirloskar Oil Engines, I spent a year around diesel engine testing.","Now I build tools for design calculations and desktop monitoring."],"skills":[["Code","Python","C","JavaScript","HTML","CSS","Git"],["CAD","AutoCAD","SolidWorks","Fusion 360"],["Studying","Data structures","Databases","Machine learning"]],"links":[["Web calculator","https://devsodage7.github.io/designcalc/"],["Android build","https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"],["Repositories","https://github.com/devsodage7?tab=repositories"]],"projects":[["DesignCalc","designcalc","Web","Check bearing life, shaft stress and tolerance stack-ups."],["ScreenStats","ScreenStats","C#","Track screen changes, CPU, GPU and memory on Windows 11."],["Orbitfolio","devsodage7/tree/main/orbitfolio","JavaScript","Turn a profile into animated SVG cards and Markdown."],["DesignCalc Mobile","designcalc-android","Kotlin","Take the machine design calculator onto Android."],["SkillTrack AI","skilltrack-ai","Learning","Map skills to careers and plan what to learn next."],["LifeDrop+","lifedrop","Prototype","Explore donor search and stock tracking in a demo."]],"features":[["Bearing life","How long can a bearing run?","Compare load and speed in DesignCalc.","https://devsodage7.github.io/designcalc/","bearing"],["Screen sampling","What changed on screen?","Screen-change FPS can differ from game FPS.","https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0","signal"]],"footer":[["Try SkillTrack","https://skilltrack-ai-zwsc.onrender.com/"],["LifeDrop demo","https://lifedrop-app.devsodage-7.workers.dev/"],["Get Orbitfolio","https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"]],"note":"LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."}
+const activity={"date":"2026-12-13","days":{"2026-11-06":13,"2026-12-01":4,"2026-12-13":4,"2026-12-03":8,"2026-11-03":1,"2026-11-04":4,"2026-11-05":2,"2026-11-22":1}}
+const $=id=>document.getElementById(id)
+const single={name:'Name',handle:'GitHub username',role:'Headline',location:'Location',note:'Footnote'}
+const multi={about:'About me',skills:'Category | tool | tool',links:'Top links · label | URL',projects:'Title | repo path | language | description',features:'Tag | title | subtitle | URL | bearing or signal',footer:'Bottom links · label | URL'}
+for(const [id,label] of Object.entries({...single,...multi})){
+  const field=document.createElement(id in single?'input':'textarea')
+  field.id=id
+  if(id in multi)field.rows=id==='projects'?8:4
+  const wrap=document.createElement('label')
+  wrap.append(label,field)
+  $(id in single?'identity':'fields').append(wrap)
+}
+let archive,dark=false,narrow=false
+function reset(){
+  for(const id in single)$(id).value=example[id]
+  for(const id in multi)$(id).value=example[id].map(x=>Array.isArray(x)?x.join(' | '):x).join('\n')
+  $('palette').value=example.palette
+  $('motion').checked=example.motion
+  $('stats').value=JSON.stringify(activity,null,2)
+  draw()
+}
+function draw(){
+  $('export').disabled=true
+  try{
+    const p={palette:$('palette').value,motion:$('motion').checked}
+    for(const id in single)p[id]=$(id).value.trim()
+    if(!p.name||!p.role)throw Error('Enter your name and headline.')
+    for(const id in multi){
+      const rows=$(id).value.split('\n').map(x=>x.trim()).filter(Boolean)
+      p[id]=id==='about'?rows:rows.map(x=>x.split('|').map(v=>v.trim()))
+      if(!['about','skills'].includes(id)&&p[id].some(x=>x.length!==example[id][0].length||x.some(s=>!s)))throw Error('Check the fields for '+multi[id])
+    }
+    if(!p.projects.length)throw Error('Add at least one project.')
+    const stats=JSON.parse($('stats').value.trim()||'{"days":{}}')
+    const files=build(p,stats)
+    archive={...files,'orbitfolio/profile.json':JSON.stringify(p,null,2),'orbitfolio/activity.json':JSON.stringify(stats,null,2)}
+    $('cards').replaceChildren()
+    for(const [path,svg] of Object.entries(files)){
+      if(!path.endsWith(dark?'-dark.svg':'-light.svg'))continue
+      const img=new Image()
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+      img.alt=path
+      img.style.width=/\/(nav|end)/.test(path)?'31%':path.includes('/project-')?'49%':'100%'
+      $('cards').append(img)
+    }
+    $('md').textContent=files['README.md']
+    $('notice').textContent=p.note
+    $('error').textContent=''
+    $('export').disabled=false
+  }catch(e){$('error').textContent=e.message}
+}
+$('handle').oninput=()=>{$('stats').value=''}
+document.querySelector('aside').oninput=draw
+$('reset').onclick=reset
+$('theme').onclick=()=>{dark=!dark;document.body.classList.toggle('night',dark);$('theme').textContent=dark?'Light preview':'Dark preview';draw()}
+$('phone').onclick=()=>{narrow=!narrow;$('cards').style.maxWidth=narrow?'375px':'';$('phone').textContent=narrow?'Full width':'Phone width'}
+$('export').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(zip(archive))
+  link.download='orbitfolio-profile.zip'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+reset()
+</script></html>

@@ -1,39 +1,72 @@
-![Devraj Sodage — Mechanical engineering and AI & ML](banner.svg)
+<div align="center">
 
-# Hi, I’m Devraj Arun Sodage
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/intro-dark.svg"><img src="art/intro-light.svg" width="100%" alt="Devraj Sodage · Mechanical engineering × AI &amp; ML · Kolhapur, India"></picture>
 
-I studied mechanical engineering and spent a year around diesel engine testing at Kirloskar Oil Engines. Now I’m pursuing a B.Tech in Artificial Intelligence and Machine Learning. I like building small tools that answer specific questions, from *How long will this bearing last?* to *How often is my screen actually changing?*
+<a href="https://devsodage7.github.io/designcalc/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nav0-dark.svg"><img src="art/nav0-light.svg" width="31%" alt="Web calculator"></picture></a>
+<a href="https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nav1-dark.svg"><img src="art/nav1-light.svg" width="31%" alt="Android build"></picture></a>
+<a href="https://github.com/devsodage7?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nav2-dark.svg"><img src="art/nav2-light.svg" width="31%" alt="Repositories"></picture></a>
 
-## Projects you can try
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/about-dark.svg"><img src="art/about-light.svg" width="100%" alt="I studied mechanical engineering before moving into AI and ML. At Kirloskar Oil Engines, I spent a year around diesel engine testing. Now I build tools for design calculations and desktop monitoring."></picture>
 
-### [DesignCalc](https://github.com/devsodage7/designcalc) · Web & Android
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/tools-dark.svg"><img src="art/tools-light.svg" width="100%" alt="Code · Python · C · JavaScript · HTML · CSS · Git / CAD · AutoCAD · SolidWorks · Fusion 360 / Studying · Data structures · Databases · Machine learning"></picture>
 
-Calculate bearing life, cutting parameters, shaft and key stress, or the combined effect of several part tolerances.
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/index-dark.svg"><img src="art/index-light.svg" width="100%" alt="Selected projects"></picture>
 
-[Open the calculator](https://devsodage7.github.io/designcalc/) · [Android source](https://github.com/devsodage7/designcalc-android)
+<a href="https://github.com/devsodage7/designcalc"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-0-dark.svg"><img src="art/project-0-light.svg" width="49%" alt="DesignCalc · Web · Check bearing life, shaft stress and tolerance stack-ups."></picture></a>
+<a href="https://github.com/devsodage7/ScreenStats"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-1-dark.svg"><img src="art/project-1-light.svg" width="49%" alt="ScreenStats · C# · Track screen changes, CPU, GPU and memory on Windows 11."></picture></a>
 
-### [Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio) · Profile editor
+<a href="https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-2-dark.svg"><img src="art/project-2-light.svg" width="49%" alt="Orbitfolio · JavaScript · Turn a profile into animated SVG cards and Markdown."></picture></a>
+<a href="https://github.com/devsodage7/designcalc-android"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-3-dark.svg"><img src="art/project-3-light.svg" width="49%" alt="DesignCalc Mobile · Kotlin · Take the machine design calculator onto Android."></picture></a>
 
-I made the banner above with 42 rotated ellipses. Pick a shape and palette, add your projects, then export your own SVG and README. The editor works offline.
+<a href="https://github.com/devsodage7/skilltrack-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-4-dark.svg"><img src="art/project-4-light.svg" width="49%" alt="SkillTrack AI · Learning · Map skills to careers and plan what to learn next."></picture></a>
+<a href="https://github.com/devsodage7/lifedrop"><picture><source media="(prefers-color-scheme: dark)" srcset="art/project-5-dark.svg"><img src="art/project-5-light.svg" width="49%" alt="LifeDrop+ · Prototype · Explore donor search and stock tracking in a demo."></picture></a>
 
-[Get the editor](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio#orbitfolio)
 
-### [ScreenStats](https://github.com/devsodage7/ScreenStats) · Windows 11
+<a href="https://devsodage7.github.io/designcalc/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/detail-0-dark.svg"><img src="art/detail-0-light.svg" width="100%" alt="How long can a bearing run? Compare load and speed in DesignCalc."></picture></a>
 
-A desktop overlay for CPU, GPU and RAM readings. Its FPS counter measures visible screen changes, which can differ from the frames a game renders.
+<a href="https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0"><picture><source media="(prefers-color-scheme: dark)" srcset="art/detail-1-dark.svg"><img src="art/detail-1-light.svg" width="100%" alt="What changed on screen? Screen-change FPS can differ from game FPS."></picture></a>
 
-[Preview release](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
+LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions.
 
-### [SkillTrack AI](https://github.com/devsodage7/skilltrack-ai) · Learning
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/activity-dark.svg"><img src="art/activity-light.svg" width="100%" alt="37 public commits on 8 days in 84 days ending 2026-12-13"></picture>
 
-Explore career options, identify skills to practise and build a learning roadmap. [Try the demo](https://skilltrack-ai-zwsc.onrender.com/)
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/streak-dark.svg"><img src="art/streak-light.svg" width="100%" alt="Commit streak through 2026-12-13: 1 days. Best over 84 days: 4."></picture>
 
-### [LifeDrop+](https://github.com/devsodage7/lifedrop) · Prototype
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/wave-dark.svg"><img src="art/wave-light.svg" width="100%" alt=""></picture>
 
-Explore donor search, blood requests and stock tracking with a [demo](https://lifedrop-app.devsodage-7.workers.dev/). For demonstration only. Do not use it for emergencies or medical decisions.
+<a href="https://skilltrack-ai-zwsc.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end0-dark.svg"><img src="art/end0-light.svg" width="31%" alt="Try SkillTrack"></picture></a>
+<a href="https://lifedrop-app.devsodage-7.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end1-dark.svg"><img src="art/end1-light.svg" width="31%" alt="LifeDrop demo"></picture></a>
+<a href="https://github.com/devsodage7/devsodage7/tree/main/orbitfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="art/end2-dark.svg"><img src="art/end2-light.svg" width="31%" alt="Get Orbitfolio"></picture></a>
 
-## My workbench
+</div>
 
-**Software** · Python, C, JavaScript, HTML, CSS, Git  
-**Mechanical design** · AutoCAD, SolidWorks, Fusion 360  
-**Studying** · Data structures, databases, applied machine learning and industrial automation
+<details>
+<summary>Text version and project links</summary>
+
+## Devraj Sodage · Mechanical engineering × AI &amp; ML
+
+I studied mechanical engineering before moving into AI and ML.
+At Kirloskar Oil Engines, I spent a year around diesel engine testing.
+Now I build tools for design calculations and desktop monitoring.
+
+- Code · Python · C · JavaScript · HTML · CSS · Git
+- CAD · AutoCAD · SolidWorks · Fusion 360
+- Studying · Data structures · Databases · Machine learning
+
+- [DesignCalc](https://github.com/devsodage7/designcalc) — Check bearing life, shaft stress and tolerance stack-ups.
+- [ScreenStats](https://github.com/devsodage7/ScreenStats) — Track screen changes, CPU, GPU and memory on Windows 11.
+- [Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio) — Turn a profile into animated SVG cards and Markdown.
+- [DesignCalc Mobile](https://github.com/devsodage7/designcalc-android) — Take the machine design calculator onto Android.
+- [SkillTrack AI](https://github.com/devsodage7/skilltrack-ai) — Map skills to careers and plan what to learn next.
+- [LifeDrop+](https://github.com/devsodage7/lifedrop) — Explore donor search and stock tracking in a demo.
+
+- [Web calculator](https://devsodage7.github.io/designcalc/)
+- [Android build](https://github.com/devsodage7/designcalc/releases/tag/v1.0-android)
+- [Repositories](https://github.com/devsodage7?tab=repositories)
+- [Bearing life](https://devsodage7.github.io/designcalc/)
+- [Screen sampling](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
+- [Try SkillTrack](https://skilltrack-ai-zwsc.onrender.com/)
+- [LifeDrop demo](https://lifedrop-app.devsodage-7.workers.dev/)
+- [Get Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio)
+
+</details>
