@@ -24,6 +24,7 @@ export function build(p,stats){
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>text{font-family:Arial,Helvetica,sans-serif}${style}</style><defs><linearGradient id="g" x2="1" y2=".5"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">${dot(3,3,1.2,edge)}</pattern></defs>${rect(0,0,w,h,pro?18:26,bg)}${body}</svg>`
   }
   function card(id,alt,h,draw,link='',w=1040,percent=100){
+    if(pro)id='harbor-'+id
     for(const dark of [false,true]){
       ;[bg,fg,muted,panel,edge]=dark?['#0d182b','#f6f8ff','#bacbe4','#182941','#334864']:['#f1f5ff','#122040','#435978','#ffffff','#c9d8ed']
       if(pro){
@@ -113,7 +114,7 @@ export function build(p,stats){
     const total=counts.reduce((x,y)=>x+y,0),active=counts.filter(Boolean).length
     card('activity',`${total} public commits on ${active} days in 84 days ending ${stats.date}`,247,()=>title('04','Public commits')+label(999,53,'84 DAYS  /  '+stats.date,20,muted,600,370,'end')+label(38,158,String(total),72,fg,700,150)+label(40,203,'commits',23,muted)+label(239,158,String(active),72,fg,700)+label(241,203,'active days',23,muted)+counts.map((v,i)=>rect(468+44*Math.floor(i/7),81+21*(i%7),37,16,5,v>5?b:v?a:edge,`opacity="${v?Math.min(1,.55+v*.12):.54}"`)).join(''))
     lines.push('')
-    card('streak',`Commit streak through ${stats.date}: ${run} days. Best over 84 days: ${best}.`,119,()=>label(38,50,'Commit streak',29,fg,700)+label(39,87,'UTC  /  84-day window',20,muted)+label(535,75,String(run),47,a,700,80,'end')+label(557,72,'current',24,fg,600)+label(806,75,String(best),47,b,700,80,'end')+label(830,72,'best',24,fg,600))
+    card('streak',`Commit streak through ${stats.date}: ${run} ${run===1?"day":"days"}. Best over 84 days: ${best}.`,119,()=>label(38,50,'Commit streak',29,fg,700)+label(39,87,'UTC  /  84-day window',20,muted)+label(535,75,String(run),47,a,700,80,'end')+label(557,72,'current',24,fg,600)+label(806,75,String(best),47,b,700,80,'end')+label(830,72,'best',24,fg,600))
     lines.push('')
   }
   card('wave','',pro?24:80,()=>pro?rect(34,11,972,2,1,edge)+rect(448,10,144,4,2,a):repeat(7,i=>`<path d="M0 ${18+i*7} Q130 ${83-i*7} 260 40 T520 40T780 40T1040 40" stroke="url(#g)" fill="none" stroke-width="2" opacity=".8" class="pulse"/>`))

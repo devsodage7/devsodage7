@@ -4,7 +4,7 @@ Build a GitHub profile with animated cards, project links and light and dark the
 
 **[Download the project ZIP](https://github.com/devsodage7/devsodage7/archive/refs/heads/main.zip)** · [View the example](https://github.com/devsodage7) · [Full editor file](./studio.html) · [Banner only](./index.html)
 
-![Profile preview for Devraj Sodage](../art/intro-dark.svg)
+![Profile preview for Devraj Sodage](../art/harbor-intro-dark.svg)
 
 ## Start here
 
