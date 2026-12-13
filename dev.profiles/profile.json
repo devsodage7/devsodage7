@@ -68,7 +68,7 @@
     ],
     [
       "DesignCalc Mobile",
-      "designcalc-android",
+      "designcalc/tree/main/android",
       "Android · Kotlin",
       "Run machine design calculations on an Android phone."
     ],
