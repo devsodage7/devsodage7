@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitfolio · GitHub profile studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#182338;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:4vw}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccd0da;margin-bottom:32px}
+h1{letter-spacing:-1.5px;font-size:30px}h1:before{content:'◉';color:#5145db;margin-right:10px}
+small{font:13px monospace;color:#475371}form{display:grid;grid-template-columns:minmax(250px,1fr) 2fr;gap:4vw}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:16px}
+input,textarea,select,button{display:block;border:1px solid #bbc4cf;background:white;border-radius:8px;padding:11px;font:inherit;color:inherit;width:100%;margin-top:6px;font-weight:400}
+textarea{resize:vertical}button{background:#342cb2;color:white;font-weight:600;cursor:pointer;border:0}
+button:hover{background:#201979}button:disabled{opacity:.4;cursor:default}section{min-width:0}
+.row{display:flex;gap:12px}.row>*{flex:1}img{display:block;width:100%;height:auto}
+pre{background:white;border:1px solid #d7dce3;border-radius:10px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+p{color:#475371}#status{color:#ac2929}h2{font-size:19px}
+@media(max-width:740px){form{display:flex;flex-direction:column}header small{display:none}.row{flex-wrap:wrap}main{padding:20px}}
+</style>
+<main>
+<header><h1>Orbitfolio</h1><small>GitHub profile studio / Offline edition</small></header>
+<form id="studio">
+<section>
+<label>Display name<input name="display" required maxlength="32" value="Devraj Sodage"></label>
+<label>GitHub username<input name="handle" required maxlength="39" value="devsodage7"></label>
+<label>Headline<input name="role" required maxlength="55" value="Mechanical engineering × AI &amp; ML"></label>
+<div class="row"><label>Palette<select name="theme"><option>Ion</option><option>Paper</option><option>Ember</option></select></label>
+<label>Geometry<select name="mode"><option>Orbit</option><option>Spiral</option></select></label></div>
+<label>About you · Markdown<textarea name="about" rows="4">I build tools for engineering calculations and desktop performance monitoring.</textarea></label>
+<label>Projects · one per line<textarea name="projects" rows="5" placeholder="repo | What it does">designcalc | Machine design calculations
+ScreenStats | Windows performance overlay</textarea></label>
+<small>Use repository-name | description. Leave blank to skip.</small>
+</section>
+<section>
+<img id="preview" alt="Live profile banner">
+<p id="status" role="status"></p>
+<div class="row"><button type="button" id="art">Save banner.svg</button><button type="button" id="doc">Save README.md</button></div>
+<h2>Markdown preview</h2><pre id="source"></pre>
+<p>Review the sample text and links. Save both files at the root of your public username repository. Back up any existing README first.</p>
+<small>Everything stays in this tab. Closing it clears edits.</small>
+</section></form></main>
+<script>
+function banner(name,role,handle,theme="Ion",mode="Orbit"){
+  const [bg,ink,a,b]={
+    Ion:["#09152c","#f7faff","#67e3ff","#ff82bf"],
+    Paper:["#f6f3eb","#172b31","#006457","#c63c1a"],
+    Ember:["#24141b","#fff9e9","#ffd078","#ff6855"]
+  }[theme]
+  const esc=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("")
+  const fit=(s,size)=>Math.min(size,Math.floor(595/[...s].reduce((n,c)=>n+(/[MW@]|[^\x00-\x7f]/.test(c)?1.1:/[ijl .]/.test(c)?.32:.69),0)))
+  const curves=repeat(42,i=>{
+    const angle=i*360/42
+    return mode==="Orbit"
+      ?`<ellipse rx="172" ry="69" transform="rotate(${angle.toFixed(2)}) translate(27 0)"/>`
+      :`<rect x="-128" y="-128" width="256" height="256" rx="24" transform="rotate(${(i*2.14).toFixed(2)}) scale(${(1-i*.017).toFixed(3)})"/>`
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="344" viewBox="0 0 1080 344" role="img">
+<title>${esc(name)} — ${esc(role)}</title>
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="${ink}" opacity=".14"/></pattern>
+  <linearGradient id="wire" x2="1" y2=".4"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+</defs>
+<rect width="1080" height="344" rx="22" fill="${bg}"/>
+<rect width="1080" height="344" rx="22" fill="url(#dots)"/>
+<g transform="translate(858 172)" fill="none">
+  <circle r="211" stroke="${ink}" opacity=".28" stroke-dasharray="2 8"/>
+  <g stroke="url(#wire)" stroke-width="1.65">${curves}</g>
+  <path d="M-13 0H13M0-13V13" stroke="${a}" stroke-width="2"/>
+  <circle r="34" stroke="${b}" stroke-dasharray="3 5"/>
+</g>
+<g font-family="Arial, sans-serif" fill="${ink}">
+  <path d="M54 79l11-21h10L64 79zm17 0 11-21h10L81 79z" fill="${b}"/>
+  <text x="108" y="76" font-family="monospace" font-size="20" fill="${a}">@${esc(handle)}</text>
+  <text x="50" y="184" font-weight="700" font-size="${fit(name,82)}" letter-spacing="-1">${esc(name)}</text>
+  <text x="55" y="237" font-size="${fit(role,30)}">${esc(role)}</text>
+  <path d="M56 286l188 .1" stroke="url(#wire)" stroke-width="5"/>
+</g></svg>`
+}
+function generate({display,handle,role,theme,mode,about,projects}) {
+  if(!display || !role || !/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(handle)) throw Error('Enter a name, headline and valid GitHub username.')
+  const rows=projects.split('\n').filter(line=>line.trim()).map(line=>{
+    const [repo,...rest]=line.split('|').map(s=>s.trim())
+    if(!/^[a-z0-9_.-]{1,100}$/i.test(repo)||/^\.{1,2}$/.test(repo)) throw Error('Check the repository name in '+line)
+    return '- ['+repo+'](https://github.com/'+handle+'/'+repo+')'+(rest.length?' — '+rest.join(' | '):'')
+  })
+  const md=['![Profile banner](banner.svg)','# '+display,role,about,rows.length?'## Projects':'',rows.join('\n')].filter(Boolean).join('\n\n')+'\n'
+  return {svg:banner(display,role,handle,theme,mode),md}
+}
+const byId=id=>document.getElementById(id)
+const form=byId('studio')
+let result
+function render(){
+  try{
+    const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
+    result=generate(data)
+    byId('preview').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(result.svg)
+    byId('source').textContent=result.md
+    byId('status').textContent=''
+  }catch(error){
+    result=null
+    byId('status').textContent=error.message
+    byId('source').textContent=''
+  }
+  byId('preview').style.display=result?'block':'none'
+  byId('art').disabled=byId('doc').disabled=!result
+}
+function save(filename,content,type){
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([content],{type}))
+  link.download=filename
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+byId('art').onclick=()=>save('banner.svg',result.svg,'image/svg+xml')
+byId('doc').onclick=()=>save('README.md',result.md,'text/markdown')
+form.oninput=render
+form.onsubmit=e=>e.preventDefault()
+render()
+</script></html>
