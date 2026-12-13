@@ -1,25 +1,39 @@
-# Devraj Arun Sodage
+![Devraj Sodage — Mechanical engineering and AI & ML](banner.svg)
 
-**B.Tech AI & ML student | Mechanical engineering background**
+# Hi, I’m Devraj Arun Sodage
 
-I'm an engineering student with a diploma in Mechanical Engineering. I enjoy building practical software and exploring how programming can help solve engineering problems.
+I studied mechanical engineering and spent a year around diesel engine testing at Kirloskar Oil Engines. Now I’m pursuing a B.Tech in Artificial Intelligence and Machine Learning. I like building small tools that answer specific questions, from *How long will this bearing last?* to *How often is my screen actually changing?*
 
-## Selected projects
+## Projects you can try
 
-**[DesignCalc](https://github.com/devsodage7/designcalc)** — A machine design toolkit for cutting parameters, bearing life, key and shaft stress, and tolerance stack-up. [Try the web app](https://devsodage7.github.io/designcalc/)
+### [DesignCalc](https://github.com/devsodage7/designcalc) · Web & Android
 
-**[ScreenStats](https://github.com/devsodage7/ScreenStats)** — A compact Windows 11 overlay for screen-change FPS, CPU, GPU and RAM readings. Screen-change FPS is not the same as in-game FPS. [Preview release](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
+Calculate bearing life, cutting parameters, shaft and key stress, or the combined effect of several part tolerances.
 
-**[SkillTrack AI](https://github.com/devsodage7/skilltrack-ai)** — A career-readiness app that explores skills, career options and learning roadmaps. [View demo](https://skilltrack-ai-zwsc.onrender.com/)
+[Open the calculator](https://devsodage7.github.io/designcalc/) · [Android source](https://github.com/devsodage7/designcalc-android)
 
-**[LifeDrop+](https://github.com/devsodage7/lifedrop)** — A prototype for blood donor search, requests and blood bank stock. It is not an emergency service or a medical decision tool. [View demo](https://lifedrop-app.devsodage-7.workers.dev/)
+### [Orbitfolio](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio) · Profile editor
 
-## What I work with
+I made the banner above with 42 rotated ellipses. Pick a shape and palette, add your projects, then export your own SVG and README. The editor works offline.
 
-- **Software:** Python, C, JavaScript, HTML, CSS and Git
-- **Engineering tools:** AutoCAD, SolidWorks and Fusion 360
-- **Learning:** data structures, databases, applied machine learning and industrial automation
+[Get the editor](https://github.com/devsodage7/devsodage7/tree/main/orbitfolio#orbitfolio)
 
-## Background
+### [ScreenStats](https://github.com/devsodage7/ScreenStats) · Windows 11
 
-I completed a diploma in Mechanical Engineering and am studying B.Tech in Artificial Intelligence and Machine Learning. During a one-year apprenticeship at Kirloskar Oil Engines, I gained exposure to diesel engine testing and technical operations.
+A desktop overlay for CPU, GPU and RAM readings. Its FPS counter measures visible screen changes, which can differ from the frames a game renders.
+
+[Preview release](https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0)
+
+### [SkillTrack AI](https://github.com/devsodage7/skilltrack-ai) · Learning
+
+Explore career options, identify skills to practise and build a learning roadmap. [Try the demo](https://skilltrack-ai-zwsc.onrender.com/)
+
+### [LifeDrop+](https://github.com/devsodage7/lifedrop) · Prototype
+
+Explore donor search, blood requests and stock tracking with a [demo](https://lifedrop-app.devsodage-7.workers.dev/). For demonstration only. Do not use it for emergencies or medical decisions.
+
+## My workbench
+
+**Software** · Python, C, JavaScript, HTML, CSS, Git  
+**Mechanical design** · AutoCAD, SolidWorks, Fusion 360  
+**Studying** · Data structures, databases, applied machine learning and industrial automation
