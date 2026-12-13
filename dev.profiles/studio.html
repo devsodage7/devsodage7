@@ -11,7 +11,7 @@
 <div id="quickMsg" role="alert"></div>
 <details><summary>Open a saved profile or learn how to publish</summary><label>Load profile.json from a previous export<input id="import" type="file" accept=".json"></label><p>Import restores the profile fields. Activity is separate. To publish, extract the ZIP and upload README.md and the art folder together to the root of your public GitHub repository named exactly like your username. Back up any current README first. Keep the dev.profiles folder for future edits.</p><p>Everything stays in your browser until you publish. Export before closing this tab.</p></details></div>
 <p id="error" role="alert"></p><main><aside><h2>01 / Identity</h2><div id="identity"></div>
-<div class="row"><select id="palette" aria-label="Palette"><option>Ion</option><option>Jade</option><option>Ember</option></select><label><input id="motion" type="checkbox"> Motion</label></div>
+<div class="row"><select id="palette" aria-label="Palette"><option>Harbor</option><option>Ion</option><option>Jade</option><option>Ember</option></select><label><input id="motion" type="checkbox"> Motion</label></div>
 <h2>02 / Content</h2><small>Use one entry per line. Separate fields with | and clear optional rows to hide them. Replace all sample content before sharing.</small>
 <div id="fields"></div>
 <details><summary>Activity snapshot</summary><p>Public commits by UTC date. Clear this field to hide stats. Changing the username clears the example counts.</p><textarea id="stats" rows="9" aria-label="Activity JSON"></textarea></details>
@@ -19,6 +19,7 @@
 <section><div class="row"><strong>Preview</strong><button id="theme">Dark preview</button><button id="phone">Phone width</button></div><div id="cards"></div><p id="notice"></p><details><summary>Generated Markdown</summary><pre id="md"></pre></details></section></main>
 <script>
 function build(p,stats){
+  const pro=p.palette==='Harbor'
   const files={}, lines=['<div align="center">','']
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
@@ -40,18 +41,20 @@ function build(p,stats){
   }
   function frame(w,h,body){
     const style=p.motion?'@media (prefers-reduced-motion:no-preference){.turn{animation:spin 36s linear infinite}.pulse{animation:breathe 3s ease-in-out infinite alternate}.flow{animation:slide 9s linear infinite}.type{animation:reveal 7s steps(32,end) infinite}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{to{opacity:.42}}@keyframes slide{to{stroke-dashoffset:-240}}@keyframes reveal{0%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 0 0 0)}}':''
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>text{font-family:Arial,Helvetica,sans-serif}${style}</style><defs><linearGradient id="g" x2="1" y2=".5"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">${dot(3,3,1.2,edge)}</pattern></defs>${rect(0,0,w,h,26,bg)}${body}</svg>`
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>text{font-family:Arial,Helvetica,sans-serif}${style}</style><defs><linearGradient id="g" x2="1" y2=".5"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">${dot(3,3,1.2,edge)}</pattern></defs>${rect(0,0,w,h,pro?18:26,bg)}${body}</svg>`
   }
   function card(id,alt,h,draw,link='',w=1040,percent=100){
     for(const dark of [false,true]){
       ;[bg,fg,muted,panel,edge]=dark?['#0d182b','#f6f8ff','#bacbe4','#182941','#334864']:['#f1f5ff','#122040','#435978','#ffffff','#c9d8ed']
-      ;[a,b]=({Ion:dark?['#68e3ff','#ff91c3']:['#005eba','#b0206a'],Ember:dark?['#ffc475','#ff9989']:['#9c4c00','#ad2545'],Jade:dark?['#70edd1','#c7adff']:['#006956','#613daf']})[p.palette]
+      if(pro){
+        ;[bg,fg,muted,panel,edge,a,b]=dark?['#101f2e','#f3f8fc','#c2d3df','#193749','#294256','#69dfcc','#91bded']:['#f2f6f9','#102942','#405871','#deeeef','#cddde6','#006c66','#285d8a']
+      }else [a,b]=({Ion:dark?['#68e3ff','#ff91c3']:['#005eba','#b0206a'],Ember:dark?['#ffc475','#ff9989']:['#9c4c00','#ad2545'],Jade:dark?['#70edd1','#c7adff']:['#006956','#613daf']})[p.palette]
       files[`art/${id}-${dark?'dark':'light'}.svg`]=frame(w,h,draw())
     }
     const pic=`<picture><source media="(prefers-color-scheme: dark)" srcset="art/${id}-dark.svg"><img src="art/${id}-light.svg" width="${percent}%" alt="${esc(alt)}"></picture>`
     lines.push(link?`<a href="${url(link)}">${pic}</a>`:pic)
   }
-  const title=(n,s)=>label(38,53,n,20,a,700)+label(101,55,s,32,fg,700,880)
+  const title=(n,s)=>label(38,53,n,22,a,700)+label(101,55,s,34,fg,700,880)
   const nav=(id,items)=>{
     if(!items.length)return
     if(items.length>3)throw Error('Use up to three buttons per row')
@@ -59,6 +62,22 @@ function build(p,stats){
     lines.push('')
   }
   card('intro',`${p.name} · ${p.role} · ${p.location}`,350,()=>{
+    if(pro)return (function blueprint(){
+    const initials=p.name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+    const plate=(y,fill,stroke)=>`<g transform="translate(823 ${y})">
+      <path d="M-142 0V12L0 86L142 12V0L0 74Z" fill="#122f46" stroke="${stroke}" stroke-width="1.6"/>
+      <path d="M-142 0L0-74L142 0L0 74Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      ${repeat(4,j=>dot(-113+13*j,22+6.8*j,2.2,stroke))}
+    </g>`
+    return `<defs><linearGradient id="navy" x2="1" y2=".35"><stop stop-color="#091c32"/><stop offset="1" stop-color="#10394a"/></linearGradient><pattern id="mesh" width="76" height="40" patternUnits="userSpaceOnUse"><path d="M0 0L76 40M0 40L76 0" stroke="#62dbc8" stroke-width=".8" opacity=".25"/></pattern></defs>`+
+      rect(0,0,1040,350,20,'url(#navy)')+rect(624,0,416,350,20,'url(#mesh)')+
+      plate(226,'#0e2b42','#428697')+plate(171,'#115360','#63dbc9')+plate(116,'#15364b','#95edda')+
+      `<path d="M681 116V226M965 116V226M823 190V300" stroke="#8fead9" stroke-dasharray="4 6"/>
+      <g transform="translate(823 116) scale(1 .54) rotate(-45)">${rect(-76,-76,152,152,15,'#85efda')}${label(0,22,initials,68,'#0d2c42',700,138,'middle')}</g>`+
+      rect(49,55,41,5,2,'#72e7d0')+label(106,66,'@'+p.handle,24,'#90e6d9',600,487)+
+      label(43,168,p.name,79,'#f8fbff',700,583)+label(48,225,p.role,32,'#d8e8f5',500,560)+
+      (p.location?`<g transform="translate(59 286)" fill="none" stroke="#72e7d0" stroke-width="2.7"><path d="M0 12Q-11 0-10-5A10 10 0 1 1 10-5Q11 0 0 12Z"/><circle cy="-5" r="3"/></g>`+label(83,293,p.location,25,'#c1d5e5',500,512):'')
+})()
     const rings=repeat(42,i=>`<ellipse rx="158" ry="68" transform="rotate(${(i*360/42).toFixed(2)}) translate(25 0)"/>`)
     return rect(0,0,1040,350,26,'url(#grid)')+`<g transform="translate(831 175)"><g class="turn" stroke="url(#g)" stroke-width="1.65" fill="none">${rings}</g><circle r="47" fill="${panel}" stroke="${a}"/>${label(0,11,p.name.split(/\s+/).map(v=>v[0]).slice(0,2).join('').toUpperCase(),33,fg,700,74,'middle')}</g>`+
       dot(51,60,7,b)+label(71,68,'@'+p.handle,23,a,700,534)+label(40,163,p.name,78,fg,700,580)+`<g class="type">${label(44,217,p.role,32,fg,500,571)}</g>`+rect(45,267,5,27,2,b)+label(65,289,p.location,24,muted,600,550)
@@ -67,12 +86,29 @@ function build(p,stats){
   nav('nav',p.links)
   if(p.about.length)card('about',p.about.join(' '),92+49*p.about.length,()=>title('01','About me')+p.about.map((s,i)=>dot(48,96+i*49,5,i%2?b:a)+label(73,104+i*49,s,26,fg,500,927)).join(''))
   lines.push('')
-  if(p.skills.length)card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02','My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,15)+label(220,116+70*i,v.join('   /   '),25,i%2?b:a,700,762)).join(''))
+  if(p.skills.length)card('tools',p.skills.map(r=>r.join(' · ')).join(' / '),90+70*p.skills.length,()=>title('02',pro?'Skills and tools':'My workbench')+p.skills.map(([k,...v],i)=>label(39,118+70*i,k,24,muted,600,154)+rect(199,81+i*70,804,53,10)+label(220,116+70*i,v.join('   ·   '),25,i%2?b:a,700,762)).join(''))
   lines.push('')
   card('index','Selected projects',84,()=>title('03','Selected projects')+label(995,52,String(p.projects.length).padStart(2,'0')+'  /  SOURCE ↗',18,muted,700,245,'end'))
   lines.push('')
   p.projects.forEach(([name,path,tool,desc],i)=>{
     if(!/^[\w./-]+$/.test(path)||path.includes('..'))throw Error('Invalid project path')
+    if(pro){
+      card('project-'+i,[name,tool,desc].join(' · '),128,function row(){
+  const icons=[
+    'M7 4H41V44H7Z M14 11H34V19H14Z M15 27H17M24 27H26M33 27H35M15 36H17M24 36H26M33 36H35',
+    'M4 6H44V36H4Z M17 43H31M24 36V43 M10 23H17L21 14L27 29L31 20H38',
+    'M17 11L4 24L17 37M31 11L44 24L31 37M27 6L21 42',
+    'M14 3H34Q38 3 38 7V41Q38 45 34 45H14Q10 45 10 41V7Q10 3 14 3Z M20 9H28M22 39H26',
+    'M5 39V29H15V39ZM19 39V21H29V39ZM33 39V9H43V39ZM5 20L18 8L24 12L32 4',
+    'M24 4C17 15 9 21 9 29A15 15 0 0 0 39 29C39 21 31 15 24 4Z M18 29H30M24 23V35'
+  ]
+  return rect(27,23,82,82,18,panel)+`<g transform="translate(44 40)" stroke="${a}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${icons[i%icons.length]}"/></g>`+
+    label(135,52,name,34,fg,700,512)+label(910,49,tool,23,a,700,235,'end')+
+    label(135,94,desc,26,muted,500,828)+`<path d="M968 53l20-20m-18 0h18v18" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+},repo(p.projects[i]))
+      lines.push('')
+      return
+    }
     card('project-'+i,`${name} · ${tool} · ${desc}`,182,()=>{
       const c=i%2?b:a
       return rect(0,30,6,48,3,c)+label(28,47,name,32,fg,700,412)+label(465,46,'↗',26,c,700)+label(29,85,tool,19,c,700,430)+split(desc,36).map((s,j)=>label(29,122+29*j,s,22,muted,500,450)).join('')
@@ -100,7 +136,7 @@ function build(p,stats){
     card('streak',`Commit streak through ${stats.date}: ${run} days. Best over 84 days: ${best}.`,119,()=>label(38,50,'Commit streak',29,fg,700)+label(39,87,'UTC  /  84-day window',20,muted)+label(535,75,String(run),47,a,700,80,'end')+label(557,72,'current',24,fg,600)+label(806,75,String(best),47,b,700,80,'end')+label(830,72,'best',24,fg,600))
     lines.push('')
   }
-  card('wave','',80,()=>repeat(7,i=>`<path d="M0 ${18+i*7} Q130 ${83-i*7} 260 40 T520 40T780 40T1040 40" stroke="url(#g)" fill="none" stroke-width="2" opacity=".8" class="pulse"/>`))
+  card('wave','',pro?24:80,()=>pro?rect(34,11,972,2,1,edge)+rect(448,10,144,4,2,a):repeat(7,i=>`<path d="M0 ${18+i*7} Q130 ${83-i*7} 260 40 T520 40T780 40T1040 40" stroke="url(#g)" fill="none" stroke-width="2" opacity=".8" class="pulse"/>`))
   lines.push('')
   nav('end',p.footer)
   lines.push('</div>','','<details>','<summary>Text version and project links</summary>','',`## ${esc(p.name)} · ${esc(p.role)}`,'',...p.about.map(esc),'',...p.skills.map(r=>'- '+esc(r.join(' · '))),'',...p.projects.map(r=>`- [${esc(r[0])}](${repo(r)}) — ${esc(r[3])}`),'',...[...p.links,...p.features.map(r=>[r[0],r[3]]),...p.footer].map(r=>`- [${esc(r[0])}](${r[1]})`),'','</details>','')
@@ -129,7 +165,7 @@ function zip(files){
   const count=u16(directory.length)
   return new Blob([...parts,...directory,Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...u32(length),...u32(offset),0,0])],{type:'application/zip'})
 }
-const example={"name":"Devraj Sodage","handle":"devsodage7","role":"Mechanical engineering × AI & ML","location":"Kolhapur, India","motion":true,"palette":"Ion","about":["I studied mechanical engineering before moving into AI and ML.","At Kirloskar Oil Engines, I spent a year around diesel engine testing.","Now I build tools for design calculations and desktop monitoring."],"skills":[["Code","Python","C","JavaScript","HTML","CSS","Git"],["CAD","AutoCAD","SolidWorks","Fusion 360"],["Studying","Data structures","Databases","Machine learning"]],"links":[["Web calculator","https://devsodage7.github.io/designcalc/"],["Android build","https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"],["Repositories","https://github.com/devsodage7?tab=repositories"]],"projects":[["DesignCalc","designcalc","Web","Check bearing life, shaft stress and tolerance stack-ups."],["ScreenStats","ScreenStats","C#","Track screen changes, CPU, GPU and memory on Windows 11."],["dev.profiles","devsodage7/tree/main/dev.profiles","JavaScript","Turn a profile into animated SVG cards and Markdown."],["DesignCalc Mobile","designcalc-android","Kotlin","Take the machine design calculator onto Android."],["SkillTrack AI","skilltrack-ai","Learning","Map skills to careers and plan what to learn next."],["LifeDrop+","lifedrop","Prototype","Explore donor search and stock tracking in a demo."]],"features":[["Bearing life","How long can a bearing run?","Compare load and speed in DesignCalc.","https://devsodage7.github.io/designcalc/","bearing"],["Screen sampling","What changed on screen?","Screen-change FPS can differ from game FPS.","https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0","signal"]],"footer":[["Try SkillTrack","https://skilltrack-ai-zwsc.onrender.com/"],["LifeDrop demo","https://lifedrop-app.devsodage-7.workers.dev/"],["Get dev.profiles","https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"]],"note":"LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."}
+const example={"name":"Devraj Sodage","handle":"devsodage7","role":"Mechanical Engineering  /  AI & ML","location":"Kolhapur, India","motion":true,"palette":"Harbor","about":["I’m studying AI & ML after earning a diploma in mechanical engineering.","I spent a year learning about diesel engine testing at Kirloskar Oil Engines.","I build software for machine design and desktop performance monitoring."],"skills":[["Code","Python","C","JavaScript","HTML","CSS","Git"],["CAD","AutoCAD","SolidWorks","Fusion 360"],["Studying","Data structures","Databases","Machine learning"]],"links":[["Web calculator","https://devsodage7.github.io/designcalc/"],["Android build","https://github.com/devsodage7/designcalc/releases/tag/v1.0-android"],["Repositories","https://github.com/devsodage7?tab=repositories"]],"projects":[["DesignCalc","designcalc","Web app","Check bearing life, shaft stress and tolerance stack-ups."],["ScreenStats","ScreenStats","C#","Track screen changes, CPU, GPU and memory on Windows 11."],["dev.profiles","devsodage7/tree/main/dev.profiles","JavaScript","Turn a profile into animated SVG cards and Markdown."],["DesignCalc Mobile","designcalc-android","Kotlin","Use DesignCalc on Android."],["SkillTrack AI","skilltrack-ai","Education","Map skills to careers and plan what to learn next."],["LifeDrop+","lifedrop","Prototype","Explore a demo of donor search and blood stock tracking."]],"features":[["Bearing life","How long can a bearing run?","Compare load and speed in DesignCalc.","https://devsodage7.github.io/designcalc/","bearing"],["Screen sampling","What changed on screen?","Screen-change FPS can differ from game FPS.","https://github.com/devsodage7/ScreenStats/releases/tag/v0.1.0","signal"]],"footer":[["Try SkillTrack","https://skilltrack-ai-zwsc.onrender.com/"],["LifeDrop demo","https://lifedrop-app.devsodage-7.workers.dev/"],["Get dev.profiles","https://github.com/devsodage7/devsodage7/tree/main/dev.profiles"]],"note":"LifeDrop+ is a demonstration only. Do not use it for emergencies or medical decisions."}
 const activity={"date":"2026-12-13","days":{"2026-11-06":13,"2026-12-01":4,"2026-12-13":4,"2026-12-03":8,"2026-11-03":1,"2026-11-04":4,"2026-11-05":2,"2026-11-22":1}}
 const $=id=>document.getElementById(id)
 const single={name:'Name',handle:'GitHub username',role:'Headline',location:'Location',note:'Footnote'}
@@ -200,7 +236,7 @@ function draw(){
       const img=new Image()
       img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
       img.alt=path
-      img.style.width=/\/(nav|end)/.test(path)?'31%':path.includes('/project-')?'49%':'100%'
+      img.style.width=/\/(nav|end)/.test(path)?'31%':path.includes('/project-')&&p.palette!=='Harbor'?'49%':'100%'
       $('cards').append(img)
     }
     $('md').textContent=files['README.md']

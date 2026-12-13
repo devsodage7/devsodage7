@@ -1,14 +1,14 @@
 {
   "name": "Devraj Sodage",
   "handle": "devsodage7",
-  "role": "Mechanical engineering × AI & ML",
+  "role": "Mechanical Engineering  /  AI & ML",
   "location": "Kolhapur, India",
   "motion": true,
-  "palette": "Ion",
+  "palette": "Harbor",
   "about": [
-    "I studied mechanical engineering before moving into AI and ML.",
-    "At Kirloskar Oil Engines, I spent a year around diesel engine testing.",
-    "Now I build tools for design calculations and desktop monitoring."
+    "I’m studying AI & ML after earning a diploma in mechanical engineering.",
+    "I spent a year learning about diesel engine testing at Kirloskar Oil Engines.",
+    "I build software for machine design and desktop performance monitoring."
   ],
   "skills": [
     [
@@ -51,7 +51,7 @@
     [
       "DesignCalc",
       "designcalc",
-      "Web",
+      "Web app",
       "Check bearing life, shaft stress and tolerance stack-ups."
     ],
     [
@@ -70,19 +70,19 @@
       "DesignCalc Mobile",
       "designcalc-android",
       "Kotlin",
-      "Take the machine design calculator onto Android."
+      "Use DesignCalc on Android."
     ],
     [
       "SkillTrack AI",
       "skilltrack-ai",
-      "Learning",
+      "Education",
       "Map skills to careers and plan what to learn next."
     ],
     [
       "LifeDrop+",
       "lifedrop",
       "Prototype",
-      "Explore donor search and stock tracking in a demo."
+      "Explore a demo of donor search and blood stock tracking."
     ]
   ],
   "features": [
