@@ -53,9 +53,9 @@ LifeDrop+ is a demonstration only. Do not use it for emergencies or medical deci
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-activity-dark.svg"><img src="art/prism-activity-light.svg" width="100%" alt="72 public commits on 9 days in 84 days ending 2026-12-14"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-activity-dark.svg"><img src="art/prism-activity-light.svg" width="100%" alt="72 public commits on 9 days in 84 days ending 2026-12-15"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-streak-dark.svg"><img src="art/prism-streak-light.svg" width="100%" alt="Commit streak through 2026-12-14: 0 days. Best over 84 days: 5."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-streak-dark.svg"><img src="art/prism-streak-light.svg" width="100%" alt="Commit streak through 2026-12-15: 0 days. Best over 84 days: 5."></picture>
 
 
 <a href="https://skilltrack-ai-zwsc.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="art/prism-end0-dark.svg"><img src="art/prism-end0-light.svg" width="31%" alt="Try SkillTrack"></picture></a>
